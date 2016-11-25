@@ -20,5 +20,19 @@ java.lang.NoClassDefFoundError: Lorg/sonatype/aether/RepositorySystem;
 
 As it turns out, the version of the [Android Maven Plugin](http://simpligility.github.io/android-maven-plugin/) that is used in the archetype (3.6.0) [does not work with version of Maven after 3.1](http://stackoverflow.com/questions/19174392/failed-to-execute-goal-com-jayway-maven-plugins-android-generation2).  Yeah, that archetype is pretty old (2014) and since I really don't know what I'm doing, I think I'll take a step back and start with something simpler.
 
+Okay, continuing on, I downlowned the [helloflashlight](https://github.com/simpligility/android-maven-plugin/tree/master/src/test/projects/helloflashlight) sample application from the `android-maven-plugin`.  Before it would work, I needed to [download the Android SDK](https://developer.android.com/studio/index.html).  I downloaded version 24.4.1 of the SDK for Macintosh.
 
+When I went to run `mvn package`, I got an error saying
 
+```
+Invalid SDK: Platform/API level 19 not available.
+
+```
+
+So, I ran the following as suggested:
+
+```
+android update sdk --no-ui --obsolete --force
+```
+
+It downloaded a whole bunch of old Android SDKs.  It was probably overkill.
