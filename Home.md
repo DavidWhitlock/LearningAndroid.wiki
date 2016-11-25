@@ -36,3 +36,13 @@ android update sdk --no-ui --obsolete --force
 ```
 
 It downloaded a whole bunch of old Android SDKs and put a lot of stuff on my hard drive.  So, I deleted the SDK and started over from the zip file.  I opened up the Maven project in IntelliJ and used IntelliJ to launch "Android SDK Package Manager" to get the SDK packages that I needed.  In this case, I installed the obsolete revision 19 of the Android build tools.
+
+Taking a further step back, I'm learning about the Android emulator, [what it does](https://developer.android.com/training/basics/firstapp/running-app.html), and [how it does it](https://developer.android.com/studio/run/emulator.html).  It appears that no emulators are installed/enabled by default, so I ran the Android Virtual Device Manager application using `android avd`.  I looked in the "Device Definitions" section and decided to create clone a "Nexus S by Google" emulator.  (By the way, the AVD Manager keeps crashing on me with [this stack trace](http://stackoverflow.com/questions/35321543/unable-to-run-android-virtual-device-manager-android-avd-getting-nullpointerex).)  I can create the Nexus S emulator, but I can't start  it because it fails with this message:
+
+```
+emulator: ERROR: x86 emulation currently requires hardware acceleration!
+Please ensure Intel HAXM is properly installed and usable.
+CPU acceleration status: HAXM is not installed on this machine
+```
+
+Ugh.  It looks like the [current version of HAXM is not support of Mac OS](http://stackoverflow.com/questions/39739984/intel-haxm-6-0-4-not-compatible-with-macos).  I downloaded the last [supported version (6.0.3) from Intel](https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager) and installed it by running the dmg.
