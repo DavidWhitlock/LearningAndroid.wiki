@@ -1,6 +1,6 @@
 Welcome to the LearningAndroid wiki!
 
-Where do I know?
+## What do I know?
 
 I created a new Maven project using the [akquinet](https://github.com/akquinet/android-archetypes) Maven archetype:
 
@@ -58,4 +58,4 @@ Now that the emulator has been installed, the `mvn android:emulator-start` goal 
 
 Now that the emulator is running, I can run `mvn android:deploy` and see that the "helloflashlight" application is, indeed, installed on the emulated device.  (I had to remember to look in the "apps" section on the device.)
 
-Next, I want to get the [code building on Travis CI](https://docs.travis-ci.com/user/languages/android/).
+Next, I want to get the [code building on Travis CI](https://docs.travis-ci.com/user/languages/android/).  Getting Travis to work with this project was a bit of an adventure.  Much like Travis's Maven support, it's Android support out of the box installs older versions of the SDK components.  Luckily, with the help from some searches, I was able to figure out the [trick to configuring Travis to use the latest SDK components](https://github.com/travis-ci/travis-ci/issues/6040#issuecomment-219367943).
