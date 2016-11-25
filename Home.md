@@ -35,4 +35,4 @@ So, I ran the following as suggested:
 android update sdk --no-ui --obsolete --force
 ```
 
-It downloaded a whole bunch of old Android SDKs.  It was probably overkill.
+It downloaded a whole bunch of old Android SDKs and put a lot of stuff on my hard drive.  So, I deleted the SDK and started over from the zip file.  I opened up the Maven project in IntelliJ and used IntelliJ to launch "Android SDK Package Manager" to get the SDK packages that I needed.  In this case, I installed the obsolete revision 19 of the Android build tools.
