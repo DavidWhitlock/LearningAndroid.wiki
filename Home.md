@@ -45,4 +45,15 @@ Please ensure Intel HAXM is properly installed and usable.
 CPU acceleration status: HAXM is not installed on this machine
 ```
 
-Ugh.  It looks like the [current version of HAXM is not support of Mac OS](http://stackoverflow.com/questions/39739984/intel-haxm-6-0-4-not-compatible-with-macos).  I downloaded the last [supported version (6.0.3) from Intel](https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager) and installed it by running the dmg.
+Ugh.  It looks like the [current version of HAXM is not support of Mac OS](http://stackoverflow.com/questions/39739984/intel-haxm-6-0-4-not-compatible-with-macos).  I downloaded the last [supported version (6.0.3) from Intel](https://software.intel.com/en-us/android/articles/intel-hardware-accelerated-execution-manager) and installed it by running the dmg.  That seemed to work and the emulator is now running.
+
+Now that the emulator has been installed, the `mvn android:emulator-start` goal brings up the emulator after I added the following configuration to the `android-maven-plugin` in the `pom.xml`.  (Although, the goal always seems to time out, though.  I don't know if that's a problem.)
+
+```
+          <emulator>
+            <avd>AVD_for_Nexus_S_by_Google</avd>
+            <wait>60000</wait>
+          </emulator>
+```
+
+Now that the emulator is running, I can run `mvn android:deploy` and see that the "helloflashlight" application is, indeed, installed on the emulated device.  (I had to remember to look in the "apps" section on the device.)
