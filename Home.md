@@ -57,3 +57,5 @@ Now that the emulator has been installed, the `mvn android:emulator-start` goal 
 ```
 
 Now that the emulator is running, I can run `mvn android:deploy` and see that the "helloflashlight" application is, indeed, installed on the emulated device.  (I had to remember to look in the "apps" section on the device.)
+
+Next, I want to get the [code building on Travis CI](https://docs.travis-ci.com/user/languages/android/).
