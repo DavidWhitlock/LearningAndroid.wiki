@@ -74,4 +74,30 @@ Now that I've got an automated build, I want to figure out how to write tests fo
       * Makes it easy to automate performance testing and test performance improvements
       * There are [Android Performance Testing code examples](https://github.com/googlecodelabs/android-perf-testing)
 
-Perhaps I should take the [Android testing templates](https://github.com/googlesamples/android-testing-templates), play with them and see if I can get them working with the Maven Plugin so that I can create an archetype.
+Perhaps I should take the [Android testing templates](https://github.com/googlesamples/android-testing-templates), play with them and see if I can get them working with the Maven Plugin so that I can create an archetype.  So, I [forked the repository](https://github.com/DavidWhitlock/android-testing-templates) and tried to build it.
+
+```
+./gradlew app:connectedAndroidTest
+```
+
+and got
+
+```
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring project ':app'.
+> A problem occurred configuring project ':module-android-library'.
+   > You have not accepted the license agreements of the following SDK components:
+     [Android Support Repository].
+     Before building your project, you need to accept the license agreements and complete the installation of the missing components using the Android Studio SDK Manager.
+     Alternatively, to learn how to transfer the license agreements from one workstation to another, go to http://d.android.com/r/studio-ui/export-licenses.html
+```
+
+After reaching [this page](https://developer.android.com/studio/intro/update.html#download-with-gradle), opened up the SDK manager with the `android` command, and installed the "Android Support Repository" from the "extras" section after accepting the license.  It looks like `extra-android-support` [is available in Travis](https://docs.travis-ci.com/user/languages/android/#Pre-installed-components), but I should explicitly call it out in the `.travis.yml`.
+
+The `gradle` command got much further and ended up failing because it couldn't find an emulator to attach to.  That makes sense.  So, I started the emulator and the gradle command completed successfully after running some tests.
+
+```
+$ emulator -avd AVD_for_Nexus_S_by_Google
+```
