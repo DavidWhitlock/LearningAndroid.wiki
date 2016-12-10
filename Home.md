@@ -59,3 +59,19 @@ Now that the emulator has been installed, the `mvn android:emulator-start` goal 
 Now that the emulator is running, I can run `mvn android:deploy` and see that the "helloflashlight" application is, indeed, installed on the emulated device.  (I had to remember to look in the "apps" section on the device.)
 
 Next, I want to get the [code building on Travis CI](https://docs.travis-ci.com/user/languages/android/).  Getting Travis to work with this project was a bit of an adventure.  Much like Travis's Maven support, it's Android support out of the box installs older versions of the SDK components.  Luckily, with the help from some searches, I was able to figure out the [trick to configuring Travis to use the latest SDK components](https://github.com/travis-ci/travis-ci/issues/6040#issuecomment-219367943).
+
+Now that I've got an automated build, I want to figure out how to write tests for Android.  I watched [this video](https://youtu.be/vdasFFfXKOY) and here's what I learned.  For their sample app (which is [available on GitHub](https://github.com/googlecodelabs/android-testing)), they use MVP because you can separate the parts of the application and test them independently.  They talked about "hermetic testing" that run in a stable environment with a minimum amount of external dependencies (network, storage, sensors, remote services, etc.) so that tests aren't considered "flakey".  The Gradle plugin provides "flavors" that create mock versions of external dependencies.  There is an =Injection= class that looks like a Guice provider.  The mock flavor lets you do testing during development (especially concurrent development -- the back-end service can be developed in parallel with the front-end consuming code) and the production flavor is for end-to-end testing.  There is also a [code labs](https://codelabs.developers.google.com/codelabs/android-testing/index.html?index=..%2F..%2Findex#0) tutorial for Android testing.
+   * Unit tests are for business logic and should not depend on code that requires the Android runtime environment
+      * The "mockable android jar" provides the Android platform API with no implementations.  This allows you to use mockito to mock these interfaces.  This allows you to do test-driven development for the business logic of your Android applications.
+   * "Unit Android Tests" are integration tests that run on an Android emulator in the Android runtime (but not the UI elements)
+   * Espresso is used to test UI elements using a fluent API.  Obviously, these tests must run on an Android emulator.
+      * Running on emulators in the Cloud let you exercise your code on a number of Android devices.
+      * The Espresso is expressed from the user's point of view, not the the Android API's.  It only has a couple of abstractions like "Views" and "Windows".
+      * You find a "view", perform an "action", and then check that some state is as expected.  Leverage's JUnit's =@RunWith= and =@Rule= features.
+      * Espresso takes care of all of the synchronization.  Your tests don't need to loop until a UI element is available or action has been performed. 
+   * The Performance Testing Harness leverages a test listener that captures performance-related statistics while your test runs.
+      * Leverages some custom JUnit =@Rule= to enable instrumentation
+      * Makes it easy to automate performance testing and test performance improvements
+      * There are [Android Performance Testing code examples](https://github.com/googlecodelabs/android-perf-testing)
+
+Perhaps I should take the [Android testing templates](https://github.com/googlesamples/android-testing-templates), play with them and see if I can get them working with the Maven Plugin so that I can create an archetype.
