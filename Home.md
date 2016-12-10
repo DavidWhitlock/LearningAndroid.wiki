@@ -67,10 +67,10 @@ Now that I've got an automated build, I want to figure out how to write tests fo
    * Espresso is used to test UI elements using a fluent API.  Obviously, these tests must run on an Android emulator.
       * Running on emulators in the Cloud let you exercise your code on a number of Android devices.
       * The Espresso is expressed from the user's point of view, not the the Android API's.  It only has a couple of abstractions like "Views" and "Windows".
-      * You find a "view", perform an "action", and then check that some state is as expected.  Leverage's JUnit's =@RunWith= and =@Rule= features.
+      * You find a "view", perform an "action", and then check that some state is as expected.  Leverage's JUnit's @RunWith and @Rule features.
       * Espresso takes care of all of the synchronization.  Your tests don't need to loop until a UI element is available or action has been performed. 
    * The Performance Testing Harness leverages a test listener that captures performance-related statistics while your test runs.
-      * Leverages some custom JUnit =@Rule= to enable instrumentation
+      * Leverages some custom JUnit @Rule to enable instrumentation
       * Makes it easy to automate performance testing and test performance improvements
       * There are [Android Performance Testing code examples](https://github.com/googlecodelabs/android-perf-testing)
 
