@@ -132,3 +132,5 @@ id: 9 or "android-25"
 Hmm.  I might not be the only person to have this kind of problem:
    * https://github.com/OneBusAway/onebusaway-android/issues/720#issuecomment-263402921
    * https://github.com/travis-ci/travis-ci/issues/6122
+
+So, I'm trying to roll back to an earlier version of Android that will work with Travis.  [This Travis configuration](https://github.com/barbeau/android-maps-utils/blob/master/.travis.yml) gets as far as creating a running emulator.
