@@ -101,3 +101,34 @@ The `gradle` command got much further and ended up failing because it couldn't f
 ```
 $ emulator -avd AVD_for_Nexus_S_by_Google
 ```
+
+Next, I want to get the `android-testing-templates` project running in Travis CI.  So, I copied the `.travis.yml` that I had built for the `LearningAndroid` repository and got to work.  It took me a while to figure out how to get Travis to build from a sub-directory of the checkout, but [eventually I got it](https://travis-ci.org/DavidWhitlock/android-testing-templates).  I unexpectedly had to add `extra-android-m2repository` ([thanks to this page](https://github.com/codepath/android_guides/wiki/Setting-up-Travis-CI)).
+
+The next hurdle I'm facing is to get the Android emulator running in Travis.  The `android create avd` command that was referenced on Travis' Android page did not work with the newer version of Android that I installed.  So, I attempted to the following command that worked on my laptop:
+
+```
+android create avd --force --name test --target android-25 --abi google_apis/x86_64
+```
+
+but I got
+
+```
+Valid ABIs: no ABIs.
+Error: Invalid --abi x86_64 for the selected target.
+```
+
+Sure enough, that target doesn't have an ABIs on Travis (I know this because I added an `android list` to the Travis build):
+
+```
+id: 9 or "android-25"
+     Name: Android 7.1.1
+     Type: Platform
+     API level: 25
+     Revision: 2
+     Skins: HVGA, QVGA, WQVGA400, WQVGA432, WSVGA, WVGA800 (default), WVGA854, WXGA720, WXGA800, WXGA800-7in
+ Tag/ABIs : no ABIs.
+```
+
+Hmm.  I might not be the only person to have this kind of problem:
+   * https://github.com/OneBusAway/onebusaway-android/issues/720#issuecomment-263402921
+   * https://github.com/travis-ci/travis-ci/issues/6122
