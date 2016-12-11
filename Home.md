@@ -133,4 +133,6 @@ Hmm.  I might not be the only person to have this kind of problem:
    * https://github.com/OneBusAway/onebusaway-android/issues/720#issuecomment-263402921
    * https://github.com/travis-ci/travis-ci/issues/6122
 
-So, I'm trying to roll back to an earlier version of Android that will work with Travis.  [This Travis configuration](https://github.com/barbeau/android-maps-utils/blob/master/.travis.yml) gets as far as creating a running emulator.
+So, I'm trying to roll back to an earlier version of Android that will work with Travis.  [This Travis configuration](https://github.com/barbeau/android-maps-utils/blob/master/.travis.yml) gets as far as creating a running emulator.  But I can't get the tests to run and it's hard to tell if it's something in Travis or something with the tests (they didn't run on that emulator on my laptop, either).
+
+I think I'll take a step back and find a Travis job that does appear to [run Android integration tests with the emulator successfully](https://travis-ci.org/box/box-android-share-sdk) and see if I can clone that.
