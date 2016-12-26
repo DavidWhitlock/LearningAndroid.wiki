@@ -14,6 +14,14 @@ The [Open Handset Alliance](http://www.openhandsetalliance.com/) is an consortiu
 
 ## What is Google Play?
 
+## What is an Android application made of?
+
+An Android application is made of up
+   * "[Activities](https://developer.android.com/guide/components/activities/index.html)" that perform a single, user-focused task.  An Activity almost always has a visual user interface associated with it.  One Activity in an application is designed as the applications "entry point", the activity that is initially displayed to the user.
+   * "[Services](https://developer.android.com/guide/components/services.html)" that run in the background and provide operations to one or more applications.  Services may run in their own processes or in an application's process.  A component must "bind" to a service before it can invoke the service's methods via RPC.
+   * A "[Broadcast Receiver](http://www.vogella.com/tutorials/AndroidBroadcastReceiver/article.html)" that allows an application to receive events that are broadcast by the operating system or another application
+   * An "[Android Manifest](https://developer.android.com/guide/topics/manifest/manifest-intro.html)" file (AndroidManifest.xml) that provides configuration information about and requirements for the application.  It defines the application's activities, services, broadcast receivers, and other metadata.
+
 ## How does security work in an Android application (and between applications)?
 
 Android's [security model](https://source.android.com/security/) balances users' need to protect their personal information with enabling them to share information with the outside world.  The platform itself (and applications) can be updated via Google Play when critical security issues have been addressed.  When an applications needs ability to do something that it is not able to do (such as accessing a phone's camera), it must ask permission of the user.
@@ -31,6 +39,11 @@ The Android platform consists of several layers of software, each of which provi
       * Many Android devices allow themselves to be "rooted" so that some code can be run as the root user or with root permissions.  While this is insecure, rooting can be necessary while debugging some applications and libraries.
          * To prevent sensitive user information from being discovered when a device is stolen, many devices supported file system encryption that can only be unencrypted by someone who knows the device password
          * Version 7.0 of Android added the ability for individual files to be encrypted with different keys
+
+The Android platform provides access to sensitive information and capabilities via APIs that are protected by a permissions model.  Examples of these capabilities include camera functions, location (GPS) data, telephony, and network and data connections.  In its Android Manifest, an application specifies the permissions that it requires to perform its work.  When the application is installed, the user can review those permissions and choose to grant or deny the application the abilities it requests.  Note permission granting is an all-or-nothing proposition; a user cannot grant an application some permissions and deny others.  If an applications attempts to perform an operation that requires a permissions that it did not declare in its manifest, a run-time error is issued and the operation is not performed.  The Android platform supports a number of [built-in permissions](https://developer.android.com/reference/android/Manifest.permission.html).  Applications may also define their own permissions that must be granted to other applications that want to use their services.
+
+Android provides several facilities for secure inter-process (inter-application) communication (IPC):
+   * 
 
 Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
    * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
