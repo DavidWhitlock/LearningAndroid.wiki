@@ -23,11 +23,19 @@ The Android platform consists of several layers of software, each of which provi
    * Android Frameworks (Content provides, View System, and Managers such as the location and notification services)
    * Native Libraries (Audio and other media, Graphics/OpenGL, SQLite, SSL, and WebKit) and Android Runtime (Core libraries and Dalvik VM)
    * [HAL](https://source.android.com/devices/halref/) (Hardware Abstraction Layer) provides access to things like the device's speakers, microphone, camera, and attached external storage
-   * Linux Kernal provides device drivers and power management
+   * Linux Kernel provides device drivers and power management
+      * The Kernel also provides a user-based permissions model, process isolation, secure inter-process communication (IPC), and the ability to remove unneeded portions of the kernel that might become insecure
+      * User-based isolation ensures that one user can't access another user's protected information or excessively consume system resources to deny service to another user
+      * Each Android application runs as it own user and executes in its own OS process.  Therefore, each application runs in a "sandbox" that is enforced using the Linux kernel's user isolation capabilities for gating access to the file system and memory.
+         * Note that this sandbox extends to native code in addition to code running in the Dalvik VM
+      * Many Android devices allow themselves to be "rooted" so that some code can be run as the root user or with root permissions.  While this is insecure, rooting can be necessary while debugging some applications and libraries.
+         * To prevent sensitive user information from being discovered when a device is stolen, many devices supported file system encryption that can only be unencrypted by someone who knows the device password
+         * Version 7.0 of Android added the ability for individual files to be encrypted with different keys
 
 Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
    * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
-   * Application services such as dat
+   * Application services that provide secure storage backup and [push messaging](https://firebase.google.com/docs/cloud-messaging/) in the cloud.
+   * Various services for detecting intrusion onto the device, blocking the installation of harmful applications, etc.
 
 ## What are the various versions of Android?  What is versioned?
 
@@ -61,8 +69,9 @@ The [Android Software Development Kit](https://en.wikipedia.org/wiki/Android_sof
 
 The Android Debug Bridge 
 
-### What are the Android "build tools" and what do the various versions do?
-
+### What are the Android "build tools" and what do they provide?
 
 
 ## What kinds of files are produced during Android development?  What do they do?
+
+A .apk file is
