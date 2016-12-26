@@ -1,6 +1,33 @@
 # What is Android?
 
+The Android operating system leverages the Linux kernel and runs applications in a virtual machine that is customized to the memory and computing constraints of a mobile device.  By design, Android treats all code on the device equally, regardless of who provides it.  That is, the device vendor's applications (home screens, etc.) can be replaced with applications developed by others, thus allowing the device's user to completely customize his or her experience.
+
+The Android platform is made up of three primary parts:
+   * Device hardware:  Android supports a wide variety of hardware types and providers and, while it remains agnostic, it can take care of some vendor-specific hardware features to provide better performance.
+   * Android Operating System: Android's operating system is built using the Linux kernel and provides access to device resources such as GPS, camera, Bluetooth, telephony, and network connections
+   * Android Application Runtime: Android applications are usually implemented in Java and run on the Dalvik VM.  The Android Runtime (ART) runs in the same security context as applications (the "Application Sandbox"), but is implemented in native code and is provided as part of the Android platform.  Applications have access to a private part of the device's file system.
+      * Applications may be pre-installed by the device manufacturer or may be installed by the user.  
+
 ## What is the Open Handset Alliance?
+
+The [Open Handset Alliance](http://www.openhandsetalliance.com/) is an consortium of firms that provide mobile device hardware, software, and networks.  Their best-known product is Android, an open-source platform for mobile devices, that aims to provide a standard platform on which applications can be developed to make full use of mobile devices and their services.  Because it is open-source, the Android platform can evolve quickly to support new types of hardware and applications.
+
+## What is Google Play?
+
+## How does security work in an Android application (and between applications)?
+
+Android's [security model](https://source.android.com/security/) balances users' need to protect their personal information with enabling them to share information with the outside world.  The platform itself (and applications) can be updated via Google Play when critical security issues have been addressed.  When an applications needs ability to do something that it is not able to do (such as accessing a phone's camera), it must ask permission of the user.
+
+The Android platform consists of several layers of software, each of which provides different services and levels of trust.  Each layer assumes that the layers below it are secure.
+   * Applications (your code resides here)
+   * Android Frameworks (Content provides, View System, and Managers such as the location and notification services)
+   * Native Libraries (Audio and other media, Graphics/OpenGL, SQLite, SSL, and WebKit) and Android Runtime (Core libraries and Dalvik VM)
+   * [HAL](https://source.android.com/devices/halref/) (Hardware Abstraction Layer) provides access to things like the device's speakers, microphone, camera, and attached external storage
+   * Linux Kernal provides device drivers and power management
+
+Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
+   * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
+   * Application services such as dat
 
 ## What are the various versions of Android?  What is versioned?
 
