@@ -46,8 +46,19 @@ Android provides several facilities for secure inter-process (inter-application)
    * Tradition UNIX capabilities such as sockets, file system, and OS signals
    * [Binder](https://developer.android.com/reference/android/os/Binder.html), a remote object API that is implemented using a custom device driver
       * The interface for the remote object is specified using AIDL, the [Android Interface Definition Language](https://developer.android.com/guide/components/aidl.html).  Android provides tools that will generate the code necessary to convert the AIDL into data primitives that can be passed between OS processes (Android apps).
-         * The remote interface is defined as a Java interface in a file with the =.aidl= extension.  When the Android project is built, a Java class that extends =IBinder= is generated based on the interface desc
+         * The remote interface is defined as a Java interface in a file with the `.aidl` extension.  When the Android project is built, a Java class that extends `IBinder` is generated based on the interface description
+         * The remote object is exposed in a `Service` when it is bound (the `Service`'s `onBind` method is invoked)
+         * You can pass objects that implement the =Parcelable= through remote interfaces.  It looks a lot like Java serialization.
       * Remember that Binder calls can come at any time and may be in your process's local thread pool (if the Binder is invoked from your local process) or in a thread pool that is dedicated to executing Binder calls that originated from a different process (that is, remote calls to your service).  Multiple remote calls may execute concurrently, so make sure that your code is thread-safe.
+      * Note that exceptions thrown by the service implementation are not propagated back to the caller.
+   * Services
+   * [Intents](https://developer.android.com/guide/components/intents-filters.html) are simple message objects that express the "intent" that your application wants to do something.  It is up to the Android operating (?) system to locate a service that can fulfill the intent.  Intents can also be used to broadcast system-wide (across all applications) information.
+      * An `Activity` (a single screen in an app) or a background `Service` (although, these days, `JobScheduler` is a better choice) can be launched via an `Intent`.  An `Intent` can be broadcast to any listening `BroadcastReceiver`.  
+      * Each `Intent` is made up of an _action_ (such as "view" or "edit") and a URI that represents the Intent's _data_ 
+      * When switching between screens in an application, you'd most likely use an _explicit intent_ because you know the name of the activity or service that you want to start.
+      * _Implicit intents_ are used when you don't know exactly which code will handle the intent.  An implicit intents is a general request to have an operation performed.
+         * The Android system locates suitable destinations for the intent by examining the _intent filters_ specified in the manifest file of the apps installed on the device.
+         * Note that to ensure security, apps should always use an explicit intent when starting a service.  If a service attempts to bind itself with an implicit intent, a runtime exception will be thrown.
 
 Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
    * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
