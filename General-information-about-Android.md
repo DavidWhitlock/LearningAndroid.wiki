@@ -54,11 +54,13 @@ Android provides several facilities for secure inter-process (inter-application)
    * Services
    * [Intents](https://developer.android.com/guide/components/intents-filters.html) are simple message objects that express the "intent" that your application wants to do something.  It is up to the Android operating (?) system to locate a service that can fulfill the intent.  Intents can also be used to broadcast system-wide (across all applications) information.
       * An `Activity` (a single screen in an app) or a background `Service` (although, these days, `JobScheduler` is a better choice) can be launched via an `Intent`.  An `Intent` can be broadcast to any listening `BroadcastReceiver`.  
-      * Each `Intent` is made up of an _action_ (such as "view" or "edit") and a URI that represents the Intent's _data_ 
       * When switching between screens in an application, you'd most likely use an _explicit intent_ because you know the name of the activity or service that you want to start.
       * _Implicit intents_ are used when you don't know exactly which code will handle the intent.  An implicit intents is a general request to have an operation performed.
          * The Android system locates suitable destinations for the intent by examining the _intent filters_ specified in the manifest file of the apps installed on the device.
          * Note that to ensure security, apps should always use an explicit intent when starting a service.  If a service attempts to bind itself with an implicit intent, a runtime exception will be thrown.
+      * Each `Intent` is made up of an _action_ (such as "view" or "edit") and a URI that represents the Intent's _data_ 
+         * Explicit intents specify the _name of the component_ (represented as a `ComponentName`) to which they should be delivered
+      * An intent is expressed by invoking the `startActivity` method of a `Context` object
 
 Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
    * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
