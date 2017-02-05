@@ -73,6 +73,23 @@ Android provides several facilities for secure inter-process (inter-application)
          * Optional _extras_ key/value pairs.  For instance, you can specify the recipient of an email (the "To") with the `EXTRA_EMAIL` extra key.
          * Optional _flags_ that instruct the Android system how to launch an activity.
       * An intent is expressed by invoking the `startActivity` method of a `Context` object.  Note that `Activity` is a subclass of `Context`.
+   * A [Content Provider](https://developer.android.com/guide/topics/providers/content-providers.html) is a store of _data_ that resides on the device and provides access to data that might be of interest to multiple applications.  The canonical example of a content provider is the "contacts" provider that provides access to the user's address book.
+      * If you application merely needs access to (its own) persistent data, it can use an [SQLiteDatabase](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.html)
+      * The Android platform provides a number of [built-in content providers](https://developer.android.com/reference/android/provider/package-summary.html) that have public "contracts" that specify the data made available by the providers and constants for intents related to the activities that operate on the adata: 
+         * [AlarmClock](https://developer.android.com/reference/android/provider/AlarmClock.html): Intent actions and extras for interacting with an alarm clock activity
+         * [CalendarContract](https://developer.android.com/reference/android/provider/CalendarContract.html) provides the contract for the data store of calendar activity
+         * [ContactsContract](https://developer.android.com/reference/android/provider/ContactsContract.html) provides the contract for the data store of contacts
+         * [MediaStore](https://developer.android.com/reference/android/provider/MediaStore.html) provides the contracts for various types of media (audio, images, video, etc.) that can be stored on the device or remotely
+         * [Settings](https://developer.android.com/reference/android/provider/Settings.html) provides the contract for the Android device settings (airplane mode, battery, etc.)
+         * [Telephony](https://developer.android.com/reference/android/provider/Telephony.html) provides the contract for accessing phone voice and SMS services
+      * In many cases, your application can rely on pre-defined content providers.  However, you might need to implement a custom content provider to support use cases such as:
+         * Custom search suggestions
+         * Providing your application's data to other applications and widgets
+         * Copy and pasting complex (application-specific) data between your application and another application
+      * Content Providers ensure [secure access](https://developer.android.com/guide/topics/providers/content-provider-basics.html#Permissions) to this shared data by specifying which permissions the user needs to grant an application that uses a content provider
+         * Unless the content provider's application explicitly defines which permissions are required to access its data, the content provider will only be accessible to its own application
+         * Recall that an application that wishes to use content provided by another application 
+         * Recall that the user grants permissions to an application (including permission to access the content provided by another application) when the application is installed
 
 Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
    * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
