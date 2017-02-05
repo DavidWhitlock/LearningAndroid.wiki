@@ -57,10 +57,22 @@ Android provides several facilities for secure inter-process (inter-application)
       * When switching between screens in an application, you'd most likely use an _explicit intent_ because you know the name of the activity or service that you want to start.
       * _Implicit intents_ are used when you don't know exactly which code will handle the intent.  An implicit intents is a general request to have an operation performed.
          * The Android system locates suitable destinations for the intent by examining the _intent filters_ specified in the manifest file of the apps installed on the device.
+            * If, at runtime, there is no application or service that can handle the implicit intent, the sending app crashes.  Before it sends the intent, your application can check to see if the intent can be handled by the `resolveActivity` method on the `Intent`.
+            * If an intent cannot be resolved on the device, it is good practice to disable the functionality in the application that sends the intent.
+            * You can also display a dialog that allows the user to explicitly choose which application receives an intent by invoking `createChooser` on the `Intent` class.
+            * Your application can also use the `PackageManager` class to discover the exact activities that can handle an `Intent`.
+            * Recall that all apps have an entry in their manifest file that describe an activity with intent file with an action of `android.intent.action.MAIN` and a category of `android.intent.category.LAUNCHER`.
+               * The Home app populates the app launcher by finding all activities with an intent filter that specify `MAIN` and `LAUNCHER`.
          * Note that to ensure security, apps should always use an explicit intent when starting a service.  If a service attempts to bind itself with an implicit intent, a runtime exception will be thrown.
-      * Each `Intent` is made up of an _action_ (such as "view" or "edit") and a URI that represents the Intent's _data_ 
+      * Each `Intent` is made up of several pieces of data:
+         * An _action_ (such as "view" or "edit") 
+            * There are numerous predefined actions.  If you define your own (they are just strings), be sure to prefix them with your app's package name to ensure that they are unique.
+         * A URI that represents the Intent's _data_.  The intent can also express the MIME type of the data.
          * Explicit intents specify the _name of the component_ (represented as a `ComponentName`) to which they should be delivered
-      * An intent is expressed by invoking the `startActivity` method of a `Context` object
+         * An optional _category_ that provides hints about the kinds of component that should receive the intent
+         * Optional _extras_ key/value pairs.  For instance, you can specify the recipient of an email (the "To") with the `EXTRA_EMAIL` extra key.
+         * Optional _flags_ that instruct the Android system how to launch an activity.
+      * An intent is expressed by invoking the `startActivity` method of a `Context` object.  Note that `Activity` is a subclass of `Context`.
 
 Google provides Google Mobile Services, cloud-based security services for Android applications, that are available on many Android devices.
    * Google Play is a marketplace in which Android developers can provide their applications to users and from which users can discover and install applications.  Google Play also provides licensing and security scanning services to increase the level of trust users have in applications in the marketplace.
