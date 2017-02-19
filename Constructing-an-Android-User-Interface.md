@@ -1,6 +1,24 @@
+
+## Android application resources
+
+Java code works very well for expressing the logic of your Android application.  However, other parts of your application are best represented outside of Java source code.  For instance, media such as images and sounds should be stored using the appropriate data file type (JPEG, MP3, etc.).  Display strings (such as the names of buttons and labels) should be declared externally to your Android application source code so that they can be modified (or translated into a different language) without having to recompile the application's source code.  Additionally, the visual layout of your Android application can be externalized (as XML) so that the layout can vary based on the device on which it runs.  (That is, your application can look different on a compact phone screen than it can on a large TV display.)
+ 
+These "[resources](https://developer.android.com/guide/topics/resources/overview.html)" are described in files that reside under the `res` directory of your Android source code.  So-called _default_ resources should be used regardless of the device on which your app runs (or when there is not an available resource for the device) .  _Alternative_ resources are specific to a particular device configuration.  Alternative resources reside in a directory whose named corresponds to the device configuration.  For instance, the default directory for your application's UI layout is `res/layout`, but for a device with a landscape display, an application's UI layout would be loaded from `res/layout-land`.
+
+## UI widgets
+
 The [user interface of an Android application](https://developer.android.com/guide/topics/ui/overview.html) consists of visual components (subclasses of [android.view.View](https://developer.android.com/reference/android/view/View.html)) that are arranged visually by a container (subclasses of [android.view.ViewGroup](https://developer.android.com/reference/android/view/ViewGroup.html)).  A `ViewGroup` is a `View` that contains multiple `View`s.
 
-`View`s and `ViewGroups` may be created programmatically in Java code.  However, it is likely easier to describe the `View`s and `ViewGroup`s in your app's user interface declaratively in an XML file.  XML is likely easier to read than Java source code and it reinforces the separation between an application's visual presentation from the code that controls the application's behavior.  This separation also allows your application to have different layouts for different devices and screen sizes/orientations.  As such, declaring your user interface widgets in XML is the preferred method of describing an Android user interface.  The XML file should reside in the `res/layout` directory in your Android project.  The name of the XML file serves as the resource ID that is referenced in your Java code (`R.layout.`_filename_).  The element and attribute names of Android UI XML purposefully mirror the class names and methods of `View`s and `ViewGroup`s.  The below XML creates a vertical `LinearLayout` that contains a `TextView` that displays "Hello, I am a TextView" and a `Button` that has the text `Hell, I am a Button`.  
+`View`s and `ViewGroups` may be created programmatically in Java code.  However, it is likely easier to describe the `View`s and `ViewGroup`s in your app's user interface declaratively in an XML file.  XML is likely easier to read than Java source code and it reinforces the separation between an application's visual presentation from the code that controls the application's behavior.  This separation also allows your application to have different layouts for different devices and screen sizes/orientations.  As such, declaring your user interface widgets in XML is the preferred method of describing an Android user interface.  The XML file should reside in the `res/layout` directory in your Android project.  The name of the XML file serves as the resource ID that is referenced in your Java code (`R.layout.`_filename_).  For instance, if you have an XML file named `res/layout/main_activity.xml` that describes the UI layout for your main `Activity`, you can references in your Java code as:
+
+```Java
+public void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.main_activity);
+}
+```
+
+The element and attribute names of Android UI XML purposefully mirror the class names and methods of `View`s and `ViewGroup`s.  The below XML creates a vertical `LinearLayout` that contains a `TextView` that displays "Hello, I am a TextView" and a `Button` that has the text `Hello, I am a Button`.  
 
 ```XML
 <?xml version="1.0" encoding="utf-8"?>
@@ -19,4 +37,6 @@ The [user interface of an Android application](https://developer.android.com/gui
 </LinearLayout>
 ```
 
-Each XML element has two [required attributes](https://developer.android.com/guide/topics/resources/layout-resource.html), `layout_width` and `layout_height`, that specify the widget's width and height.  These dimensions may be specified as absolute values in [units](https://developer.android.com/guide/topics/resources/more-resources.html#Dimension) such as pixels (px), density-independent pixels (dp), scale-independent pixels (sp), 1/72nd of an inch "points" (pt), millimeters (mm), or inches (in).
+Each XML element has two [required attributes](https://developer.android.com/guide/topics/resources/layout-resource.html), `layout_width` and `layout_height`, that specify the widget's width and height.  These dimensions may be specified as absolute values in [units](https://developer.android.com/guide/topics/resources/more-resources.html#Dimension) such as pixels (px), density-independent pixels (dp), scale-independent pixels (sp), 1/72nd of an inch "points" (pt), millimeters (mm), or inches (in).  There are also two, predefined values:
+   * `match_parent` which sets the dimensions of this widget to fit within its parent widget
+   * `wrap_content` which sets the dimensions of this widget to its preferred size to fit its content
