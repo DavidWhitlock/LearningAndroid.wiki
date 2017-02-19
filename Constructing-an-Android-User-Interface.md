@@ -3,7 +3,16 @@
 
 Java code works very well for expressing the logic of your Android application.  However, other parts of your application are best represented outside of Java source code.  For instance, media such as images and sounds should be stored using the appropriate data file type (JPEG, MP3, etc.).  Display strings (such as the names of buttons and labels) should be declared externally to your Android application source code so that they can be modified (or translated into a different language) without having to recompile the application's source code.  Additionally, the visual layout of your Android application can be externalized (as XML) so that the layout can vary based on the device on which it runs.  (That is, your application can look different on a compact phone screen than it can on a large TV display.)
  
-These "[resources](https://developer.android.com/guide/topics/resources/overview.html)" are described in files that reside under the `res` directory of your Android source code.  So-called _default_ resources should be used regardless of the device on which your app runs (or when there is not an available resource for the device) .  _Alternative_ resources are specific to a particular device configuration.  Alternative resources reside in a directory whose named corresponds to the device configuration.  For instance, the default directory for your application's UI layout is `res/layout`, but for a device with a landscape display, an application's UI layout would be loaded from `res/layout-land`.
+These "[resources](https://developer.android.com/guide/topics/resources/overview.html)" are described in files that reside under the `res` directory of your Android source code.  So-called _default_ resources should be used regardless of the device on which your app runs (or when there is not an available resource for the device) .  _Alternative_ resources are specific to a particular device configuration.  Alternative resources reside in a directory whose named corresponds to the device configuration.  For instance, the default directory for your application's UI layout is `res/layout`, but for a device with a landscape display, an application's UI layout would be loaded from `res/layout-land`.  There are several resource directories beneath `res` that the Android build system supports:
+   * `animator` and `anim` define animations
+   * `color` defines [color state lists](https://developer.android.com/guide/topics/resources/color-list-resource.html)
+   * `drawable` contains [bitmap files](https://developer.android.com/guide/topics/resources/drawable-resource.html) such as PNGs, JPGs, and GIFs for your application
+   * `mipmap` contains icon files for you application.  One of these files is displayed on the Android home screen to launch your app.
+   * `layout` contains XML files that describe the visual layout of a portion (an "Activity") within your application
+   * `menu` contains XML files that describe the menus available in your application
+   * `raw` contains files (often binary) that can be loaded into your application
+   * `values` contains simple XML files that consist of [simple values](https://developer.android.com/guide/topics/resources/more-resources.html) such as typed arrays, colors, dimensions, [strings](https://developer.android.com/guide/topics/resources/string-resource.html), and [styles](https://developer.android.com/guide/topics/resources/style-resource.html)
+   * `xml` contains XML files (such as app configuration) that can be loaded into your application
 
 ## UI widgets
 
