@@ -1,3 +1,6 @@
+Build an "Android demo" app:
+   * Displays all of the Java system properties to see what an Android application knows about.  For instance, which user does the app run as?
+
 Build a "CS410J app":
    * Demonstrate implicit `Intents` by writing an app that views CS410J URLs like the PDF slides and perhaps emails me.  Perhaps use `PackageManager` to display all of the applications that can handle an implicit intent.
    * Interact with the calendar content provider to create calendar events for each class.  Perhaps reminders of when assignments are due.
