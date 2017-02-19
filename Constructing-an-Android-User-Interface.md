@@ -14,6 +14,19 @@ These "[resources](https://developer.android.com/guide/topics/resources/overview
    * `values` contains simple XML files that consist of [simple values](https://developer.android.com/guide/topics/resources/more-resources.html) such as typed arrays, colors, dimensions, [strings](https://developer.android.com/guide/topics/resources/string-resource.html), and [styles](https://developer.android.com/guide/topics/resources/style-resource.html)
    * `xml` contains XML files (such as app configuration) that can be loaded into your application
 
+The above directories define an application's standard resources.  A well-behaved Android application should also provide alternative resources to support different device screen densities and different (written) languages.  Alternate resources are specified in `res` directories that are appended with a "qualified".  For instance, `res/drawble-hdpi` contains bitmap files for for high-density screens.  You can also combine multiple qualifiers for a set of resources (`res/drawable-port-hdpi`).  The names of the files (and, thus, the resource names) must be the same as those in the default resource directories.  Some examples of qualifiers are:
+   * Mobile country code (MCC) and mobile network code (MNC) that specify the countries and phone carriers that are supported by the phone.  (This information is gleaned from the SIM card.)
+   * The locale (language and region) for which the Android device is configured (for example, "fr-rCA" for Canadian French).
+      * These resources are used to [localize](https://developer.android.com/guide/topics/resources/localization.html) an Android application
+   * Layout direction (to support left-to-right languages such as Arabic or Hebrew
+   * The small possible width of the device's screen (regardless of device orientation)
+   * [Screen size](https://developer.android.com/guide/practices/screens_support.html) (`small`, `normal`, `large`, or `xlarge`)
+   * Screen Orientation (`port` for portrait or `land` for landscape)
+   * UI mode (`car`, `desk`, `television`, `appliance`, or `watch`)
+   * Android platform version
+
+The `aapt` tool in the Android SDK generates a Java class named `R` (for "resources") that allows your application's source code to reference the resource.
+
 ## UI widgets
 
 The [user interface of an Android application](https://developer.android.com/guide/topics/ui/overview.html) consists of visual components (subclasses of [android.view.View](https://developer.android.com/reference/android/view/View.html)) that are arranged visually by a container (subclasses of [android.view.ViewGroup](https://developer.android.com/reference/android/view/ViewGroup.html)).  A `ViewGroup` is a `View` that contains multiple `View`s.
