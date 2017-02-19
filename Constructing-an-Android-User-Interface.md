@@ -25,7 +25,23 @@ The above directories define an application's standard resources.  A well-behave
    * UI mode (`car`, `desk`, `television`, `appliance`, or `watch`)
    * Android platform version
 
-The `aapt` tool in the Android SDK generates a Java class named `R` (for "resources") that allows your application's source code to reference the resource.
+The `aapt` tool in the Android SDK generates a Java class named `R` (for "resources") that allows your application's source code to reference the resource.  There is a field in the `R` class for each type of resource (for example, `R.string`).  Each resource, in turn, has a field whose value is an integer constant (for example, `R.string.update`).  That is, the resource can be referenced from the `R` class by its _type_ (`string`) and its _name_ (file name or `android:name` attribute for simple values such as `string`).  Resources can also be referenced in XML files (for instance, if a `Button` defined in a `layout` XML resource has `text` that is defined in a `string` resource) as `@string/buttonText` (which would be `R.string.buttonText` in Java code).  Resource references may also be optionally prefixed with the package name of the `R` class: `com.example.R.string.buttonText` or `@com.example:string/buttonText`.
+
+In addition to application-defined resources, the Android platform provides "system" resources that are accessible from the [android.R](https://developer.android.com/reference/android/R.html) class.  For instance, [R.color](https://developer.android.com/reference/android/R.color.html) contains a palette of standard colors for Android applications.
+
+The [R.attr](https://developer.android.com/reference/android/R.attr.html) system resources contain, among other things, the resources for the applications style "theme".  When referencing these style resources in an XML files, you need to prefix the reference with a `?` instead of an `@`.  The below example overrides the `textColor` of the `EditText` widget that is inherited from the theme with the theme's `textColorSecondary` color.  
+
+```XML
+<EditText id="text"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:textColor="?android:textColorSecondary"
+    android:text="@string/hello_world" />
+```
+
+### Localizing an Android application
+
+Software (especially mobile apps) have a world-wide reach and should serve its users well regardless of where it is run or the spoken language of its users.
 
 ## UI widgets
 
