@@ -41,7 +41,11 @@ The [R.attr](https://developer.android.com/reference/android/R.attr.html) system
 
 ### Localizing an Android application
 
-Software (especially mobile apps) have a world-wide reach and should serve its users well regardless of where it is run or the spoken language of its users.
+Software (especially mobile apps) have a world-wide reach and should serve its users well regardless of where it is run or the spoken language of its users.  As such, Android applications can be [localized](https://developer.android.com/guide/topics/resources/localization.html) to the user's location and language ("locale") to provide an experience that is comfortable and familiar to the user.
+
+With regards to translating text that is displayed to the user into multiple languages, make sure that there is always an entry for every resource string in the the default resource bundle.  If, at runtime, your app cannot locate a resource string for the current locale (or in the default resource bundle), your app will throw a runtime error and crash.  The easiest way to test for this situation is to run your application in an [emulator using a locale](https://developer.android.com/guide/topics/resources/localization.html#testing) for which you haven't provided translated strings.  All that being said, if you have default resources for all of your application's strings, you don't necessarily have to translate every string for a specific locale.  For instance, if you are localizing to Canadian English, you can just translate words like "optimize" to "optimise" and "theater" to "theatre".
+
+Note that in some cases you may need to change the visual layout (UI) of your app in order to accommodate a different language.  Some languages have longer words and you may need to provide larger text fields, etc.  For instance, you may need a `res/layout-de/editor.xml` for German.  Recall that you can also programmatically enable and disable in the UI from your Java code using `context.getResources().getConfiguration().locale`.  That might be easier than declaring a different layout for the `Activity`.
 
 ## UI widgets
 
