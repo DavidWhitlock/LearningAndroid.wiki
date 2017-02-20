@@ -49,7 +49,7 @@ Note that in some cases you may need to change the visual layout (UI) of your ap
 
 ## UI widgets
 
-The [user interface of an Android application](https://developer.android.com/guide/topics/ui/overview.html) consists of visual components (subclasses of [android.view.View](https://developer.android.com/reference/android/view/View.html)) that are arranged visually by a container (subclasses of [android.view.ViewGroup](https://developer.android.com/reference/android/view/ViewGroup.html)).  A `ViewGroup` is a `View` that contains multiple `View`s.
+The [user interface of an Android application](https://developer.android.com/guide/topics/ui/overview.html) consists of visual components (subclasses of [android.view.View](https://developer.android.com/reference/android/view/View.html)) that are arranged visually by a container (subclasses of [android.view.ViewGroup](https://developer.android.com/reference/android/view/ViewGroup.html)).  A `ViewGroup` is a `View` that contains multiple `View`s.  Every `View` is contained inside a parent `ViewGroup`.
 
 `View`s and `ViewGroups` may be created programmatically in Java code.  However, it is likely easier to describe the `View`s and `ViewGroup`s in your app's user interface declaratively in an XML file.  XML is likely easier to read than Java source code and it reinforces the separation between an application's visual presentation from the code that controls the application's behavior.  This separation also allows your application to have different layouts for different devices and screen sizes/orientations.  As such, declaring your user interface widgets in XML is the preferred method of describing an Android user interface.  The XML file should reside in the `res/layout` directory in your Android project.  The name of the XML file serves as the resource ID that is referenced in your Java code (`R.layout.`_filename_).  For instance, if you have an XML file named `res/layout/main_activity.xml` that describes the UI layout for your main `Activity`, you can references in your Java code as:
 
@@ -79,6 +79,15 @@ The element and attribute names of Android UI XML purposefully mirror the class 
 </LinearLayout>
 ```
 
+Each `View` in a layout XML may have an `android:id` attribute that uniquely identifies the UI widget within the layout.  The syntax of the `id` when it is declared is something like `@+id/submitButton`.  The `@` means that the  attribute is an id.  The `+` means that it is an id declaration (not a reference to an already-existing id) and that the id should be added to the `R` class.  A `View`'s id is used to obtain a reference to that UI widget in Java code by invoking the `findViewById` method: `findViewById(R.id.submitButton)`.
+
 Each XML element has two [required attributes](https://developer.android.com/guide/topics/resources/layout-resource.html), `layout_width` and `layout_height`, that specify the widget's width and height.  These dimensions may be specified as absolute values in [units](https://developer.android.com/guide/topics/resources/more-resources.html#Dimension) such as pixels (px), density-independent pixels (dp), scale-independent pixels (sp), 1/72nd of an inch "points" (pt), millimeters (mm), or inches (in).  There are also two, predefined values:
    * `match_parent` which sets the dimensions of this widget to fit within its parent widget
    * `wrap_content` which sets the dimensions of this widget to its preferred size to fit its content
+
+Every `View` is contained within a rectangle whose position is relative to its parent.  Information about that rectangle is available via methods such as `getLeft`, `getTop`, `getWidth`, and `getHeight`.  In addition to those _actual_ dimensions, a `View` also has _preferred_ dimensions available from the `getMeasuredWidth` and `getMeasuredHeight` methods.  Every `View` may also be surrounded by "padding" that offsets its content on each of its four sides.  While `View`s don't have margins, `ViewGroup`s do.
+
+The Android platform has several built-in `ViewGroups`
+   * [LinearLayout](https://developer.android.com/guide/topics/ui/layout/linear.html) aligns all of its children in a single horizontal or vertical line
+   * [RelativeLayout](https://developer.android.com/guide/topics/ui/layout/relative.html) positions its children relative to each other.  That is, one child may be to the "right" of or "below" another.
+   * A [ListView](https://developer.android.com/guide/topics/ui/layout/listview.html) displays a scrolling list of content that is generated dynamically.
