@@ -89,5 +89,17 @@ Every `View` is contained within a rectangle whose position is relative to its p
 
 The Android platform has several built-in `ViewGroups`
    * [LinearLayout](https://developer.android.com/guide/topics/ui/layout/linear.html) aligns all of its children in a single horizontal or vertical line
+      * Each child of a `LinearLayout` may be assigned a `android:layout_weight` that determines how much space it should occupy.  If you've got a vertical `LinearLayout` and you want one child to take up all remaining space, set its `layout_height` to `0dp` and its `layout_weight` to `1`.
    * [RelativeLayout](https://developer.android.com/guide/topics/ui/layout/relative.html) positions its children relative to each other.  That is, one child may be to the "right" of or "below" another.
+      * `RelativeLayout` is powerful enough that you can usually replace nested `LinearLayout`s with a `RelativeLayout`.
+      * [RelativeLayout.LayoutParams](https://developer.android.com/reference/android/widget/RelativeLayout.LayoutParams.html) specifies all of the different kinds of children arrangements
+         * Relative to a sibling with a given id: `layout_above`, `layout_alignLeft`, `layout_alignToLeftOf`, etc.
+         * Relative to parent (`true` or `false`): `layout_alignParentTop`, `layout_alignParentRight`, `layout_alignCenterInParent`, etc.
+
+When you have UI widget whose contents are dynamically generated, you should use a subclass of [AdapterView](https://developer.android.com/reference/android/widget/AdapterView.html)
+   * An [Adapter](https://developer.android.com/reference/android/widget/Adapter.html) object converts data fetched from a source such as an array or database query into something that can be displayed in the `ListView`.  
+      * An [ArrayAdapter](https://developer.android.com/reference/android/widget/ArrayAdapter.html) converts an array/list of objects into an `View` (which it expects to be a `TextView` unless you take additional steps) that can be displayed in an `AdapterView`.  Unless you override the `ArrayAdapter`'s `getView` will populate a `TextView` with the `toString` value of each object in the array/list.
+      * A [SimpleCursorAdapter](https://developer.android.com/reference/android/widget/SimpleCursorAdapter.html) converts the results of a database query (a `Cursor`) to `View`s that are added to the `AdapterView`.
    * A [ListView](https://developer.android.com/guide/topics/ui/layout/listview.html) displays a scrolling list of content that is generated dynamically.
+      * Because a `ListView` often displays a lot of data, there is a [ListActivity](https://developer.android.com/reference/android/app/ListActivity.html) that an `Activity` that contains a `ListView` with an `id of `android.R.layout.simple_list_item_1`.  The `onListItemClick` method of a `ListActivity` is invoked when an item in the `ListView` is clicked.
+   * A [GridView](https://developer.android.com/guide/topics/ui/layout/gridview.html) is a lot like a `ListView` except that it displays its children is a left-to-right order within a number of columns of a certain width.
