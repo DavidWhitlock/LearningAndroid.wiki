@@ -110,6 +110,9 @@ When you have UI widget whose contents are dynamically generated, you should use
 
 Standard Android input controls are defined in the `android.widget` package and are arranged in a class hierarchy
    * `android.view.View`
+      * `android.widget.ImageView` displays an image, such as an icon, loaded as a resource or from a content provider
+      * `android.widget.ProgressBar` indicates the progress of some operation (which may have an indeterminate duration)
+      * `android.widget.Space` provides visual space between components
       * `android.widget.TextView` displays text to user and, in some cases, lets the user (copy and) edit that text
          * `Button` text (with an optional image) that can be clicked
             * `CompoundButton` a button with two states (checked and unchecked)
@@ -120,6 +123,20 @@ Standard Android input controls are defined in the `android.widget` package and 
         * `Chronometer` a countdown (or "countup") clock
         * `EditText` displays text that can be edited
            * `AutoCompleteTextView` suggests completions in a drop down menu based on the text that the user types
+           * `ExtractEditText` shows and manipulates extracted text from a full-screen input method
+      * `android.view.TextureView` displays a content stream such as a video.  Because they are `View`s, `TextureView`s can be moved, transformed, edited, etc.
+      * `android.view.ViewGroup` is a `View` that contains one or more "children" `View`s
+         * `DrawerLayout` contains a "drawer" child that can be revealed from the left or right
+         * `FrameLayout` displays a single child in its entire view
+            * `BottomNavigationView` provides a top-level navigation bar at the bottom of the UI.  It contains menu items.
+            * `CalendarView` displays a calendar and lets the user select a date
+            * `CardView` provides rounded corners and an elevation
+            * `DatePicker` lets the user select a date
+            * `HorizontalScrollView` displays a large `View` with a horizontal scroll bar
+            * `MediaController` displays the controls (play, pause, etc.) for a `MediaPlayer`
+            * `PercentFrameLayout` lets you use percentages to describe the amount of space the child should occupy in the `FrameLayout`
+            * `ScrollView` present a vertical scroll bar for displaying content that is larger than the container
+         * `RecyclerView` provides a small view into a large data set.  UI widgets are "recycled" so that they do not need to be recreated (thus consuming additional system resources)
 
 Input Controls are UI widgets that gather input of some sort from the user.  Each control is contained in a `ViewGroup`.
    * A [Button](https://developer.android.com/guide/topics/ui/controls/button.html) can be pressed ("clicked") by the user to perform some action.  Buttons can have display text and/or an icon (an `ImageButton`).  You can specify which code is invoked with a button is pressed in one of two ways:
