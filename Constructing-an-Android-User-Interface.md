@@ -87,6 +87,8 @@ Each XML element has two [required attributes](https://developer.android.com/gui
 
 Every `View` is contained within a rectangle whose position is relative to its parent.  Information about that rectangle is available via methods such as `getLeft`, `getTop`, `getWidth`, and `getHeight`.  In addition to those _actual_ dimensions, a `View` also has _preferred_ dimensions available from the `getMeasuredWidth` and `getMeasuredHeight` methods.  Every `View` may also be surrounded by "padding" that offsets its content on each of its four sides.  While `View`s don't have margins, `ViewGroup`s do.
 
+### Built-in `ViewGroups`
+
 The Android platform has several built-in `ViewGroups`
    * [LinearLayout](https://developer.android.com/guide/topics/ui/layout/linear.html) aligns all of its children in a single horizontal or vertical line
       * Each child of a `LinearLayout` may be assigned a `android:layout_weight` that determines how much space it should occupy.  If you've got a vertical `LinearLayout` and you want one child to take up all remaining space, set its `layout_height` to `0dp` and its `layout_weight` to `1`.
@@ -103,3 +105,24 @@ When you have UI widget whose contents are dynamically generated, you should use
    * A [ListView](https://developer.android.com/guide/topics/ui/layout/listview.html) displays a scrolling list of content that is generated dynamically.
       * Because a `ListView` often displays a lot of data, there is a [ListActivity](https://developer.android.com/reference/android/app/ListActivity.html) that an `Activity` that contains a `ListView` with an `id of `android.R.layout.simple_list_item_1`.  The `onListItemClick` method of a `ListActivity` is invoked when an item in the `ListView` is clicked.
    * A [GridView](https://developer.android.com/guide/topics/ui/layout/gridview.html) is a lot like a `ListView` except that it displays its children is a left-to-right order within a number of columns of a certain width.
+
+### Input Controls
+
+Standard Android input controls are defined in the `android.widget` package and are arranged in a class hierarchy
+   * `android.view.View`
+      * `android.widget.TextView` displays text to user and, in some cases, lets the user (copy and) edit that text
+         * `Button` text (with an optional image) that can be clicked
+            * `CompoundButton` a button with two states (checked and unchecked)
+               * `CheckBox` a button that is "on" or "off"
+               * `RadioButton` a button that is either "on" or "off" and is contained within a `RadioGroup` in which only one radio button at a time may be "on"
+               * `Switch` is a button that is either "on" or "off" that the user drags to toggle between the two
+               * `ToggleButton` is a button that is either "on" or "off" that predates `Switch`
+        * `Chronometer` a countdown (or "countup") clock
+        * `EditText` displays text that can be edited
+           * `AutoCompleteTextView` suggests completions in a drop down menu based on the text that the user types
+
+Input Controls are UI widgets that gather input of some sort from the user.  Each control is contained in a `ViewGroup`.
+   * A [Button](https://developer.android.com/guide/topics/ui/controls/button.html) can be pressed ("clicked") by the user to perform some action.  Buttons can have display text and/or an icon (an `ImageButton`).  You can specify which code is invoked with a button is pressed in one of two ways:
+      * In the `Button`'s XML description, you set the value of the `Button`'s `android:onClick` attribute to be the name of a method on the `Button`'s containing `Activity`.  This method must be `public`, have a `void` return value, and take a single `View` parameter.  At runtime, the `Button` object will be delivered to that method as the `View` argument.
+      * In Java source code (likely your `Activity`), you can register a `OnClickListener` on the `Button` by invoking its `setOnClickListener` method.
+   * A [CheckBox](https://developer.android.com/guide/topics/ui/controls/checkbox.html) displays a boolean value that is either "on" or "off".
