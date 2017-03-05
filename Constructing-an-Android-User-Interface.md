@@ -137,6 +137,7 @@ Standard Android input controls are defined in the `android.widget` package and 
             * `PercentFrameLayout` lets you use percentages to describe the amount of space the child should occupy in the `FrameLayout`
             * `ScrollView` present a vertical scroll bar for displaying content that is larger than the container
          * `RecyclerView` provides a small view into a large data set.  UI widgets are "recycled" so that they do not need to be recreated (thus consuming additional system resources)
+      * `ViewStub` used to lazily "inflate" layout resources at runtime.  When its `inflate` method is invoked, the `ViewStub` is replaced in its parent with the `View` referred to by the `ViewStub`'s `layout` attribute.
 
 Input Controls are UI widgets that gather input of some sort from the user.  Each control is contained in a `ViewGroup`.
    * A [Button](https://developer.android.com/guide/topics/ui/controls/button.html) can be pressed ("clicked") by the user to perform some action.  Buttons can have display text and/or an icon (an `ImageButton`).  You can specify which code is invoked with a button is pressed in one of two ways:
