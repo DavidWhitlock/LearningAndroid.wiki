@@ -73,6 +73,9 @@ Android provides several facilities for secure inter-process (inter-application)
          * Optional _extras_ key/value pairs.  For instance, you can specify the recipient of an email (the "To") with the `EXTRA_EMAIL` extra key.
          * Optional _flags_ that instruct the Android system how to launch an activity.
       * An intent is expressed by invoking the `startActivity` method of a `Context` object.  Note that `Activity` is a subclass of `Context`.
+      * An `Activity` can return a result back to the activity that launched it (by invoking the `startIntent` method)
+        * The invoked `Activity` can override its `finish` method to call the `setResult` method which returns information back to the calling activity via an `Intent`
+        * Presumably, this functionality could be used to launch an activity to select some piece of data.  In the finish method, the selected data would be placed in the "result" intent. 
    * A [Content Provider](https://developer.android.com/guide/topics/providers/content-providers.html) is a store of _data_ that resides on the device and provides access to data that might be of interest to multiple applications.  The canonical example of a content provider is the "contacts" provider that provides access to the user's address book.
       * If you application merely needs access to (its own) persistent data, it can use an [SQLiteDatabase](https://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.html)
       * The Android platform provides a number of [built-in content providers](https://developer.android.com/reference/android/provider/package-summary.html) that have public "contracts" that specify the data made available by the providers and constants for intents related to the activities that operate on the adata: 
